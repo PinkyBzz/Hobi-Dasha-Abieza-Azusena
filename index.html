@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hobi Musik - Dasha Abieza Azusena</title>
+  <meta name="description" content="Website hobi musik dan ngeband milik Dasha Abieza Azusena" />
+  <link rel="preload" href="whatever.mp4" as="video" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" data-animate>
+    <div class="brand">🎵 Dasha <span>Abieza</span></div>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <button class="nav-toggle" aria-expanded="false" aria-label="Buka navigasi">☰</button>
+      <ul>
+        <li><a href="#/" data-link>Beranda</a></li>
+        <li><a href="#/song" data-link>Song</a></li>
+        <li><a href="#/band" data-link>Band</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="app" class="view-root" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Dasha Abieza Azusena.</p>
+  </footer>
+
+  <div class="player-shell minimized" data-animate role="region" aria-label="Pemutar Audio">
+    <button id="minimizePlayer" aria-label="Expand player" class="btn-icon btn-min" data-state="minimized" title="Expand (M)">▴</button>
+    <div class="player-body">
+      <div class="player-main">
+        <div class="player-meta">
+          <div class="artwork" aria-hidden="true"><img src="cover.jpg" alt="" loading="lazy" /></div>
+          <div class="titles">
+            <div class="now-label">NOW PLAYING</div>
+            <div class="track-title" data-track>Whatever – Oasis</div>
+            <div class="progress-row">
+              <div class="progress-wrap" aria-label="Progress audio" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div class="progress-bar"><span class="progress-fill"></span></div>
+              </div>
+              <div class="time-label" id="timeLabel">0:00 / 0:00</div>
+            </div>
+          </div>
+        </div>
+        <div class="player-controls" aria-label="Kontrol pemutar">
+          <button class="btn-icon" id="playPause" aria-label="Play / Pause" data-state="pause">▶</button>
+          <button class="btn-icon" id="muteToggle" aria-label="Mute">🔊</button>
+          <label class="vol-wrap" aria-label="Volume">
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" />
+          </label>
+        </div>
+      </div>
+    </div>
+    <audio id="globalAudio" preload="auto" src="whatever.mp4"></audio>
+  </div>
+
+  <div id="pageTransition" class="page-transition"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
